@@ -3,7 +3,7 @@ from src.lexer import tokenize, LexerError
 source = """
 x=3;
 y=4.5*x+2;
-print("Le résultat est : " + y);
+
 """
 
 print(f"{'TYPE':<15} {'VALEUR':<20} {'POSITION'}")
@@ -26,3 +26,7 @@ except LexerError as e:
 # } else {
 #     print("x est plus petit ou égal à y");
 # }
+
+
+#pour tester les erreurs lexicales
+#x = 10 @ 5;

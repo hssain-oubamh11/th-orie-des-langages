@@ -1,3 +1,8 @@
+""""ce fichier permet de définir les catégories lexicales 
+ainsi que la structure des tokens manipulés par l’analyseur lexical. 
+Il constitue la base de représentation
+ des unités lexicales reconnues dans le programme source."""
+
 from dataclasses import dataclass
 from enum import Enum, auto
 
