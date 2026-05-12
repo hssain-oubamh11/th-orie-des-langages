@@ -3,13 +3,13 @@ from typing import Generator
 from src.lexer.token  import Token, TokenType
 from src.lexer.errors import LexerError
 
-# ── Mots-clés réservés ───────────────────────────────────────────────────────
+# ── Mots-clés réservés 
 KEYWORDS = {
     'if', 'else', 'elif', 'while', 'for', 'return',
-    'and', 'or', 'not', 'true', 'false', 'null'
+    'and', 'or', 'not', 'true', 'false', 'null','hssain'
 }
 
-# ── Règles (ordre : spécifique → général) ────────────────────────────────────
+# ── Règles (ordre : spécifique → général) 
 PATTERNS = [
     (TokenType.FLOAT,     r'\d+\.\d+'),
     (TokenType.INTEGER,   r'\d+'),
@@ -41,16 +41,12 @@ PATTERNS = [
 MASTER_RE = re.compile(
     '|'.join(f'(?P<T{i}>{pat})' for i, (_, pat) in enumerate(PATTERNS))
 )
-
 WHITESPACE_RE = re.compile(r'[ \t\r\n]+')
-COMMENT_RE    = re.compile(r'#[^\n]*')          # commentaires style Python
+COMMENT_RE    = re.compile(r'//[^\n]*')         # commentaires style C/java
 
 
 def tokenize(source: str) -> Generator[Token, None, None]:
-    """
-    Transforme une chaîne source en un générateur de Token.
-    Lève LexerError en cas de caractère non reconnu.
-    """
+    """"parcourt le code source et génère la suite des tokens."""
     pos        = 0
     line       = 1
     line_start = 0
@@ -94,10 +90,10 @@ def tokenize(source: str) -> Generator[Token, None, None]:
             pos = m.end()
 
         else:
-            # Caractère inconnu
+            # gérer les erreurs lexicales : caractère non reconnu
             col = pos - line_start + 1
             raise LexerError(
-                f"Caractère inattendu : {source[pos]!r}",
+                f"Caractère inconnu : {source[pos]!r}",
                 line, col
             )
 

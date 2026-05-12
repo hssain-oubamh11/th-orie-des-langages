@@ -1,8 +1,7 @@
 from src.lexer import tokenize, LexerError
 
 source = """
-x=3;
-y=4.5*x+2;
+x=10@3;
 
 """
 
@@ -14,8 +13,7 @@ try:
         pos = f"{token.line}:{token.column}"
         print(f"{token.type.name:<15} {token.value!r:<20} {pos}")
 except LexerError as e:
-    print(f"\n❌ {e}")
-
+    print(f"\n {e}")
 
 
 
